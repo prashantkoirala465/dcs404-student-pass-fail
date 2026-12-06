@@ -62,6 +62,7 @@ In traditional school workflows, failing students are often identified only afte
 - **Prior failures escalate risk:** Final fail rate rises from **`15.0%`** (`0` failures) to **`48.3%`** (`1`), **`66.7%`** (`2`), and **`70.0%`** (`3`).
 - **Subject gap:** Math students fail at more than double the rate of Portuguese students (**`32.9%`** vs. **`15.4%`**).
 - **Study habits & aspirations:** Students not planning higher education fail at **`51.7%`** vs. **`19.3%`** for those planning higher education; students studying `<2h/week` fail at **`27.4%`** vs. **`14.2%–14.5%`** for `5+ hours/week`.
+- **Correlations with `at_risk`:** `G1` (**`-0.6139`**), `failures` (**`+0.3672`**), `absences` (**`+0.1149`**), `studytime` (**`-0.1086`**), and `goout` (**`+0.1065`**).
 
 ---
 
@@ -144,6 +145,7 @@ dcs404-student-pass-fail/
 ├── tests/
 │   └── test_pipeline.py           # 5 pytest unit tests
 └── docs/
+    ├── figures/                   # Exported EDA & evaluation PNG charts
     ├── week4_problem_statement.md # 1-page problem definition
     ├── week4_idea_slides.md       # 10-minute presentation outline
     ├── final_report_template.md   # Report rubric outline

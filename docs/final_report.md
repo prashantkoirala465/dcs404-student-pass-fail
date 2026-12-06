@@ -38,6 +38,12 @@ Exploratory analysis in `notebooks/01_eda.ipynb` revealed strong, interpretable 
 - **Term-1 Grade (`G1`) & Past Failures:** Passing students have a median `G1` of **`12.0`** compared to **`8.0`** for at-risk students. Final fail rate escalates sharply with prior `failures`: **`15.0%`** (`0` failures), **`48.3%`** (`1`), **`66.7%`** (`2`), and **`70.0%`** (`3`).
 - **Behavioral & Aspiration Signals:** Students who do not plan to pursue higher education fail at **`51.7%`** compared to **`19.3%`** for those planning higher education. Students studying `<2 hours/week` (`studytime = 1`) fail at **`27.4%`**, compared to **`14.2%–14.5%`** for those studying `5+ hours/week` (`studytime` 3 or 4).
 - **Absence Outliers:** Absences have a 95th percentile of `16.0`, a 99th percentile of `25.57`, and a maximum of `75`, with only `3` extreme records above `40` (`54`, `56`, `75`). `src/data.py` clips `absences` to `[0, 40]` so extreme outliers do not distort linear scaling while preserving realistic high-absence variation.
+- **Correlations with Target (`at_risk`):** Pearson correlation confirms `G1` (`-0.6139`) and `failures` (`+0.3672`) carry the strongest linear signal, followed by `absences` (`+0.1149`), `studytime` (`-0.1086`), and `goout` (`+0.1065`).
+
+![Target Distribution & Subject Fail Rates](figures/eda_target_subject.png)
+![First-Term Grade and Past Failures](figures/eda_g1_failures.png)
+![Absences, Study Time, and Higher-Ed Goal](figures/eda_absences_study_higher.png)
+![Pearson Correlation Matrix](figures/eda_correlations.png)
 
 ### Unified Preprocessing Pipeline (`src/features.py`)
 All transformations live inside a single `scikit-learn` `ColumnTransformer` combined with the classifier into one saved `Pipeline` (`models/model.joblib`), ensuring zero notebook-to-app drift:
@@ -81,6 +87,9 @@ Both tuned models dramatically outperform the majority-class baseline (`CV F1 = 
 |---|---:|---:|
 | **Actual Pass (`0`, `n=163`)** | **133** (True Negative) | **30** (False Positive) |
 | **Actual At-Risk (`1`, `n=46`)** | **2** (False Negative) | **44** (True Positive) |
+
+![ROC and Precision-Recall Curves](figures/modeling_roc_pr.png)
+![Held-Out Test Confusion Matrix](figures/modeling_confusion_matrix.png)
 
 ### 5.3 Threshold Sensitivity (`0.30` to `0.70`, Held-Out Test Set)
 
