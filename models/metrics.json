@@ -1,0 +1,71 @@
+{
+  "selected_model": "Random Forest",
+  "best_params": {
+    "Logistic Regression": {
+      "C": 1.0
+    },
+    "Random Forest": {
+      "max_depth": 8,
+      "min_samples_leaf": 4,
+      "n_estimators": 200
+    }
+  },
+  "dataset_stats": {
+    "total_rows": 1044,
+    "math_rows": 395,
+    "portuguese_rows": 649,
+    "pairwise_subject_overlap": 382,
+    "unique_student_groups": 662,
+    "at_risk_count": 230,
+    "pass_count": 814,
+    "at_risk_rate": 0.2203,
+    "train_rows": 835,
+    "test_rows": 209,
+    "train_groups": 530,
+    "test_groups": 132,
+    "train_test_group_overlap": 0
+  },
+  "cv_results": [
+    {
+      "Model": "Baseline (Majority Class)",
+      "CV F1": 0.0,
+      "CV Recall": 0.0,
+      "CV Precision": 0.0,
+      "CV ROC-AUC": 0.5,
+      "CV PR-AUC": 0.2204,
+      "CV Accuracy": 0.7796
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV F1": 0.7262,
+      "CV Recall": 0.8694,
+      "CV Precision": 0.624,
+      "CV ROC-AUC": 0.9401,
+      "CV PR-AUC": 0.8205,
+      "CV Accuracy": 0.8551
+    },
+    {
+      "Model": "Random Forest",
+      "CV F1": 0.7363,
+      "CV Recall": 0.9183,
+      "CV Precision": 0.6146,
+      "CV ROC-AUC": 0.9325,
+      "CV PR-AUC": 0.7624,
+      "CV Accuracy": 0.8551
+    }
+  ],
+  "test_metrics": {
+    "f1": 0.7333,
+    "recall": 0.9565,
+    "precision": 0.5946,
+    "roc_auc": 0.9399,
+    "pr_auc": 0.8358,
+    "accuracy": 0.8469,
+    "confusion_matrix": {
+      "tn": 133,
+      "fp": 30,
+      "fn": 2,
+      "tp": 44
+    }
+  }
+}
