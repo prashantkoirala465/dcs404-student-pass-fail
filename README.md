@@ -13,7 +13,7 @@ An end-to-end, leakage-free machine learning system and web application built fo
 | **Prashant Koirala** | Project architecture, preprocessing pipeline (`src/features.py`), CV training & tuning (`src/train.py`), inference & explanations (`src/predict.py`), unit tests (`tests/test_pipeline.py`), Docker setup (`Dockerfile`, `docker-compose.yml`) |
 | **Aaska Koirala** | Dataset download & freezing (`scripts/download_data.py`), data cleaning & group-aware splitting (`src/data.py`), Exploratory Data Analysis (`notebooks/01_eda.ipynb`), dataset documentation (`data/README.md`) |
 | **Aishmita Yonzan** | Baseline vs. tuned model benchmarking, ROC & Precision-Recall curves, threshold sensitivity, confusion matrix & error analysis (`notebooks/02_modeling.ipynb`) |
-| **Ananta Khanal** | 1-page interactive Streamlit web app (`app/app.py`), presentation slide outline (`docs/week4_idea_slides.md`), final report (`docs/final_report.md`) |
+| **Ananta Khanal** | 1-page interactive Streamlit web app (`app/app.py`), presentation slide outline (`docs/week4_idea_slides.md`), final report (`docs/final_report.md`). |
 
 ---
 
